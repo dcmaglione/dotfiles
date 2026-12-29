@@ -1,0 +1,56 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "auto_install_extensions": {
+    "dockerfile": true,
+    "git-firefly": true,
+    "helm": true,
+    "html": true,
+    "log": true,
+    "make": true,
+    "nix": true,
+    "proto": true,
+    "terraform": true,
+    "toml": true,
+    "xml": true
+  },
+  "buffer_font_features": {
+    "calt": false
+  },
+  "cli_default_open_behavior": "new_window",
+  "diff_view_style": "split",
+  "extend_comment_on_newline": false,
+  "file_types": {
+    "Helm": ["*.yaml.tmpl"],
+    "Python": ["*.py.tmpl"],
+  },
+  "languages": {
+    "Proto": {
+      "tab_size": 2,
+    }
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "terminal": {
+    "font_family": "JetBrains Mono"
+  },
+  "theme": {
+    "mode": "dark",
+    "dark": "Ayu Dark",
+    "light": "Ayu Light"
+  },
+  "title_bar": {
+    "show_sign_in": false
+  }
+}

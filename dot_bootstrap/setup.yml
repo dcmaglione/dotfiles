@@ -1,0 +1,35 @@
+---
+- name: Machine setup
+  hosts: localhost
+  connection: local
+  gather_facts: true
+
+  tasks:
+    - name: Run macOS setup
+      ansible.builtin.include_tasks: darwin.yml
+      when: ansible_os_family == "Darwin"
+
+    - name: Run Fedora setup
+      ansible.builtin.include_tasks: fedora.yml
+      when: ansible_os_family == "RedHat"
+
+    - name: Install nvm
+      ansible.builtin.shell: |
+        curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+      environment:
+        PROFILE: /dev/null
+      args:
+        creates: "{{ ansible_env.HOME }}/.nvm/nvm.sh"
+
+    - name: Install rustup
+      ansible.builtin.shell: |
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+      args:
+        creates: "{{ ansible_env.HOME }}/.cargo/bin/rustup"
+
+    - name: Install LazyVim
+      ansible.builtin.shell: |
+        git clone https://github.com/LazyVim/starter "{{ ansible_env.HOME }}/.config/nvim"
+        rm -rf "{{ ansible_env.HOME }}/.config/nvim/.git"
+      args:
+        creates: "{{ ansible_env.HOME }}/.config/nvim/init.lua"

@@ -1,0 +1,41 @@
+---
+- name: Install Homebrew packages
+  community.general.homebrew:
+    name:
+      - bat
+      - clang-format
+      - cmake
+      - colima
+      - direnv
+      - dive
+      - docker
+      - fd
+      - fzf
+      - go
+      - htop
+      - k9s
+      - kubernetes-cli
+      - lazygit
+      - neovim
+      - ninja
+      - ripgrep
+      - tmux
+      - tree-sitter-cli
+      - uv
+      - wget
+    state: present
+
+- name: Install Homebrew casks
+  community.general.homebrew_cask:
+    name:
+      - font-jetbrains-mono
+    state: present
+
+- name: Check if colima service is running
+  ansible.builtin.command: brew services info colima --json
+  register: colima_service
+  changed_when: false
+
+- name: Start colima service on login
+  when: not (colima_service.stdout | from_json)[0].running
+  ansible.builtin.command: brew services start colima

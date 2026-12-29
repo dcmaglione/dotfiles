@@ -1,0 +1,25 @@
+---
+- name: Install DNF packages
+  become: true
+  ansible.builtin.dnf:
+    name:
+      - bat
+      - direnv
+      - fd-find
+      - fzf
+      - gcc
+      - git
+      - htop
+      - jetbrains-mono-fonts
+      - neovim
+      - ripgrep
+      - tmux
+      - tree-sitter-cli
+      - wget
+      - zsh
+    state: present
+
+- name: Change shell to zsh
+  ansible.builtin.user:
+    name: "{{ remote_regular_user }}"
+    shell: /usr/bin/zsh

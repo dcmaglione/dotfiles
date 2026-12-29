@@ -1,0 +1,33 @@
+[user]
+	name = dcmaglione
+	email = 71799315+dcmaglione@users.noreply.github.com
+[init]
+	defaultBranch = master
+[core]
+	editor = nvim
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[pager]
+	branch = false
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	renames = true
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+	autoupdate = true
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+[push]
+	autoSetupRemote = true
+[rebase]
+	autoSquash = true
+	updateRefs = true

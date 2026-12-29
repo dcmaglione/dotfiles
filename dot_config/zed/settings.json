@@ -13,6 +13,7 @@
     "helm": true,
     "html": true,
     "log": true,
+    "lua": true,
     "make": true,
     "nix": true,
     "proto": true,

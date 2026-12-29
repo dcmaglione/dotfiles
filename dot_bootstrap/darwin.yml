@@ -1,4 +1,10 @@
 ---
+- name: Tap Homebrew repositories
+  community.general.homebrew_tap:
+    name:
+      - incoai/tap
+    state: present
+
 - name: Install Homebrew packages
   community.general.homebrew:
     name:
@@ -13,6 +19,7 @@
       - fzf
       - go
       - htop
+      - incoai/tap/splash
       - k9s
       - kubernetes-cli
       - lazygit

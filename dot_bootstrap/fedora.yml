@@ -20,6 +20,7 @@
     state: present
 
 - name: Change shell to zsh
+  become: true
   ansible.builtin.user:
-    name: "{{ remote_regular_user }}"
+    name: "{{ ansible_facts['user_id'] }}"
     shell: /usr/bin/zsh

@@ -8,5 +8,5 @@ This automated setup is currently only configured for Fedora machines.
 
 ```bash
 export YOUR_GITHUB_USERNAME=dcmaglione
-sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply $YOUR_GITHUB_USERNAME
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply --ssh $YOUR_GITHUB_USERNAME
 ```

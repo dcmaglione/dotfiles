@@ -25,6 +25,7 @@
       - lazygit
       - neovim
       - ninja
+      - node
       - ripgrep
       - tmux
       - tree-sitter-cli

@@ -22,10 +22,7 @@ setopt APPEND_HISTORY
 bindkey -e
 
 # aliases
-alias ls="ls --color=auto"
-alias cp="cp -i"
-alias mv="mv -i"
-alias rm="rm -i"
+source "$HOME/.zsh/aliases.zsh"
 
 # prompt
 source "$HOME/.zsh/prompt.zsh"

@@ -6,6 +6,7 @@ PLAYBOOK="{{ .chezmoi.sourceDir }}/dot_bootstrap/setup.yml"
 
 {{ if eq .chezmoi.os "darwin" -}}
 # darwin.yml: {{ include "dot_bootstrap/darwin.yml" | sha256sum }}
+eval "$(/opt/homebrew/bin/brew shellenv)"
 ansible-playbook "$PLAYBOOK"
 {{ else -}}
 # linux.yml:  {{ include "dot_bootstrap/linux.yml" | sha256sum }}

@@ -31,7 +31,6 @@
       - neovim
       - ninja
       - nmap
-      - node
       - openjdk
       - ripgrep
       - tmux

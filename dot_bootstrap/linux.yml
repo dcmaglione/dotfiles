@@ -68,7 +68,6 @@
       - neovim
       - ninja-build
       - nmap
-      - nodejs
       - proton-vpn-gnome-desktop
       - ripgrep
       - steam

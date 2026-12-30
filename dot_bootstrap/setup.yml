@@ -5,18 +5,18 @@
   gather_facts: true
 
   tasks:
-    - name: Run macOS setup
+    - name: Run Darwin setup
       ansible.builtin.include_tasks: darwin.yml
       when: ansible_facts["os_family"] == "Darwin"
 
-    - name: Run Fedora setup
-      ansible.builtin.include_tasks: fedora.yml
+    - name: Run Linux setup
+      ansible.builtin.include_tasks: linux.yml
       when: ansible_facts["os_family"] == "RedHat"
 
     # --- cross-platform ---
     - name: Install nvm
       ansible.builtin.shell: |
-        curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+        curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
       environment:
         PROFILE: /dev/null
       args:

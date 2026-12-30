@@ -1,21 +1,21 @@
 #!/bin/bash
 set -euo pipefail
 
-install_on_fedora() {
+install_on_linux() {
     sudo dnf install -y ansible
 }
 
-install_on_mac() {
+install_on_darwin() {
     brew install ansible
 }
 
 OS="$(uname -s)"
 case "${OS}" in
     Linux*)
-        command -v ansible-playbook &> /dev/null || install_on_fedora
+        command -v ansible-playbook &> /dev/null || install_on_linux
         ;;
     Darwin*)
-        command -v ansible-playbook &> /dev/null || install_on_mac
+        command -v ansible-playbook &> /dev/null || install_on_darwin
         ;;
     *)
         echo "Unsupported operating system: ${OS}"

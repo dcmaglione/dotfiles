@@ -1,10 +1,13 @@
 #!/bin/bash
 set -euo pipefail
 
-# setup.yml hash:  {{ include "dot_bootstrap/setup.yml" | sha256sum }}
-# darwin.yml hash: {{ include "dot_bootstrap/darwin.yml" | sha256sum }}
-# fedora.yml hash: {{ include "dot_bootstrap/fedora.yml" | sha256sum }}
+# setup.yml: {{ include "dot_bootstrap/setup.yml" | sha256sum }}
+PLAYBOOK="{{ .chezmoi.sourceDir }}/dot_bootstrap/setup.yml"
 
-if command -v ansible-playbook &> /dev/null; then
-    ansible-playbook {{ joinPath .chezmoi.sourceDir "dot_bootstrap/setup.yml" | quote }} --ask-become-pass
-fi
+{{ if eq .chezmoi.os "darwin" -}}
+# darwin.yml: {{ include "dot_bootstrap/darwin.yml" | sha256sum }}
+ansible-playbook "$PLAYBOOK"
+{{ else -}}
+# linux.yml:  {{ include "dot_bootstrap/linux.yml" | sha256sum }}
+ansible-playbook "$PLAYBOOK" --ask-become-pass
+{{ end -}}

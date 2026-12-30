@@ -37,6 +37,8 @@
   community.general.homebrew_cask:
     name:
       - font-jetbrains-mono
+      - ghostty
+      - zed
     state: present
 
 - name: Check if colima service is running

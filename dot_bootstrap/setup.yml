@@ -3,6 +3,8 @@
   hosts: localhost
   connection: local
   gather_facts: true
+  vars:
+    home: "{{ ansible_facts['env']['HOME'] }}"
 
   tasks:
     - name: Run Darwin setup
@@ -20,17 +22,17 @@
       environment:
         PROFILE: /dev/null
       args:
-        creates: "{{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh"
+        creates: "{{ home }}/.nvm/nvm.sh"
 
     - name: Install rustup
       ansible.builtin.shell: |
         curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
       args:
-        creates: "{{ ansible_facts['env']['HOME'] }}/.cargo/bin/rustup"
+        creates: "{{ home }}/.cargo/bin/rustup"
 
     - name: Install LazyVim
       ansible.builtin.shell: |
-        git clone https://github.com/LazyVim/starter "{{ ansible_facts['env']['HOME'] }}/.config/nvim"
-        rm -rf "{{ ansible_facts['env']['HOME'] }}/.config/nvim/.git"
+        git clone https://github.com/LazyVim/starter "{{ home }}/.config/nvim"
+        rm -rf "{{ home }}/.config/nvim/.git"
       args:
-        creates: "{{ ansible_facts['env']['HOME'] }}/.config/nvim/init.lua"
+        creates: "{{ home }}/.config/nvim/init.lua"

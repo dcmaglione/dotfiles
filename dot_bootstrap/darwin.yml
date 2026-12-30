@@ -36,10 +36,22 @@
 - name: Install Homebrew casks
   community.general.homebrew_cask:
     name:
+      - discord
       - font-jetbrains-mono
       - ghostty
+      - helium-browser
+      - lunar
+      - minecraft
+      - obsidian
+      - proton-mail
+      - protonvpn
+      - rectangle
+      - signal
+      - steam
+      - t3-code
       - zed
     state: present
+    install_options: adopt
 
 - name: Check if colima service is running
   ansible.builtin.command: brew services info colima --json

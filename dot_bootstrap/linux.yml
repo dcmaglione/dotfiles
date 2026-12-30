@@ -1,26 +1,124 @@
 ---
+- name: Enable RPM Fusion Nonfree repository
+  become: true
+  ansible.builtin.dnf:
+    name: "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+    state: present
+    disable_gpg_check: true
+
+- name: Enable Docker CE repository
+  become: true
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/fedora/docker-ce.repo
+    dest: /etc/yum.repos.d/docker-ce.repo
+    mode: "0644"
+
+- name: Enable ProtonVPN repository
+  become: true
+  ansible.builtin.yum_repository:
+    name: protonvpn-fedora-stable
+    description: ProtonVPN Fedora Stable repository
+    baseurl: "https://repo.protonvpn.com/fedora-$releasever-stable"
+    enabled: true
+    gpgcheck: true
+    gpgkey: "https://repo.protonvpn.com/fedora-$releasever-stable/public_key.asc"
+    skip_if_unavailable: true
+
+- name: Enable COPR repositories
+  become: true
+  ansible.builtin.command:
+    cmd: "dnf copr enable -y {{ item }}"
+    creates: "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:{{ item | replace('/', ':') }}.repo"
+  loop:
+    - imput/helium
+    - krnya/t3code
+    - scottames/ghostty
+
 - name: Install DNF packages
   become: true
   ansible.builtin.dnf:
     name:
       - bat
+      - clang-tools-extra
+      - cmake
+      - composer
       - direnv
+      - discord
+      - docker-buildx-plugin
+      - docker-ce
+      - docker-compose-plugin
       - fd-find
       - fzf
       - gcc
+      - ghostscript
+      - ghostty
       - git
+      - golang
+      - helium-bin
       - htop
+      - ImageMagick
+      - java-latest-openjdk
       - jetbrains-mono-fonts
+      - julia
+      - k9s
+      - kubernetes-client
+      - lazygit
+      - libtexprintf-tools
+      - luarocks
       - neovim
+      - ninja-build
+      - nmap
+      - nodejs
+      - proton-vpn-gnome-desktop
       - ripgrep
+      - steam
+      - t3code
       - tmux
       - tree-sitter-cli
+      - uv
       - wget
       - zsh
     state: present
 
-- name: Change shell to zsh
+- name: Enable and start Docker service
+  become: true
+  ansible.builtin.systemd:
+    name: docker
+    enabled: true
+    state: started
+
+- name: Ensure Flathub remote is added
+  become: true
+  community.general.flatpak_remote:
+    name: flathub
+    state: present
+    flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
+
+- name: Install Flatpak apps
+  become: true
+  community.general.flatpak:
+    name:
+      - md.obsidian.Obsidian
+      - org.prismlauncher.PrismLauncher
+      - org.signal.Signal
+    remote: flathub
+    state: present
+
+- name: Install Zed
+  ansible.builtin.shell: |
+    curl -fsSL https://zed.dev/install.sh | sh
+  args:
+    creates: "{{ home }}/.local/bin/zed"
+
+- name: Install dive via Go
+  ansible.builtin.command: go install github.com/wagoodman/dive@latest
+  args:
+    creates: "{{ home }}/go/bin/dive"
+
+- name: Configure user shell and docker group
   become: true
   ansible.builtin.user:
     name: "{{ ansible_facts['user_id'] }}"
     shell: /usr/bin/zsh
+    groups: docker
+    append: true

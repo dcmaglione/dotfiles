@@ -8,7 +8,6 @@
 - name: Install Homebrew packages
   community.general.homebrew:
     name:
-      - ast-grep
       - bat
       - clang-format
       - cmake
@@ -29,16 +28,12 @@
       - kubectl
       - lazygit
       - luarocks
-      - markdown-toc
-      - markdownlint-cli2
       - neovim
       - ninja
       - nmap
       - node
       - openjdk
-      - prettier
       - ripgrep
-      - tectonic
       - tmux
       - tree-sitter-cli
       - utftex

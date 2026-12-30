@@ -15,7 +15,6 @@
       ansible.builtin.include_tasks: linux.yml
       when: ansible_facts["os_family"] == "RedHat"
 
-    # --- cross-platform ---
     - name: Install nvm
       ansible.builtin.shell: |
         curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash

@@ -3,42 +3,48 @@
   hosts: localhost
   connection: local
   gather_facts: true
-  vars:
-    home: "{{ ansible_facts['env']['HOME'] }}"
 
   tasks:
     - name: Run Darwin setup
       ansible.builtin.include_tasks: darwin.yml
-      when: ansible_facts["os_family"] == "Darwin"
+      when: ansible_facts['os_family'] == 'Darwin'
 
-    - name: Run Linux setup
-      ansible.builtin.include_tasks: linux.yml
-      when: ansible_facts["os_family"] == "RedHat"
+    - name: Run Fedora setup
+      ansible.builtin.include_tasks: fedora.yml
+      when: ansible_facts['distribution'] == 'Fedora'
 
     - name: Install nvm
-      ansible.builtin.shell: |
-        curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+        executable: /bin/bash
+        creates: "{{ ansible_facts['user_dir'] }}/.nvm/nvm.sh"
       environment:
         PROFILE: /dev/null
-      args:
-        creates: "{{ home }}/.nvm/nvm.sh"
 
     - name: Install rustup
-      ansible.builtin.shell: |
-        curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path
-      args:
-        creates: "{{ home }}/.cargo/bin/rustup"
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path
+        executable: /bin/bash
+        creates: "{{ ansible_facts['user_dir'] }}/.cargo/bin/rustup"
 
     - name: Install Determinate Nix
       become: true
-      ansible.builtin.shell: |
-        curl --proto '=https' --tlsv1.2 -fsSL https://install.determinate.systems/nix | sh -s -- install --determinate --no-confirm
-      args:
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://install.determinate.systems/nix | sh -s -- install --determinate --no-confirm
+        executable: /bin/bash
         creates: /nix/var/nix/profiles/default/bin/nix
 
     - name: Install LazyVim
-      ansible.builtin.shell: |
-        git clone https://github.com/LazyVim/starter "{{ home }}/.config/nvim"
-        rm -rf "{{ home }}/.config/nvim/.git"
-      args:
-        creates: "{{ home }}/.config/nvim/init.lua"
+      ansible.builtin.shell:
+        cmd: |
+          set -e
+          git clone https://github.com/LazyVim/starter "{{ ansible_facts['user_dir'] }}/.config/nvim"
+          rm -rf "{{ ansible_facts['user_dir'] }}/.config/nvim/.git"
+        executable: /bin/bash
+        creates: "{{ ansible_facts['user_dir'] }}/.config/nvim/init.lua"

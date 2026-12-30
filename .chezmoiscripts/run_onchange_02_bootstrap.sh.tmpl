@@ -5,8 +5,10 @@ set -euo pipefail
 {{ if eq .chezmoi.os "darwin" -}}
 # darwin.yml: {{ include "dot_bootstrap/darwin.yml" | sha256sum }}
 eval "$(/opt/homebrew/bin/brew shellenv)"
-{{ else -}}
-# linux.yml:  {{ include "dot_bootstrap/linux.yml" | sha256sum }}
+{{ else if eq .chezmoi.os "linux" -}}
+{{ if eq .chezmoi.osRelease.id "fedora" -}}
+# fedora.yml: {{ include "dot_bootstrap/fedora.yml" | sha256sum }}
+{{ end -}}
 {{ end -}}
 
 ansible-playbook "{{ .chezmoi.sourceDir }}/dot_bootstrap/setup.yml" --ask-become-pass

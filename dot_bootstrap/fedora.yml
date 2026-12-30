@@ -1,0 +1,134 @@
+---
+- name: System packages and configuration
+  become: true
+  block:
+    - name: Import RPM Fusion Nonfree GPG key
+      ansible.builtin.rpm_key:
+        key: https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-nonfree-fedora-2020
+        state: present
+
+    - name: Enable RPM Fusion Nonfree repository
+      ansible.builtin.dnf:
+        name: "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+        state: present
+
+    - name: Enable Docker CE repository
+      ansible.builtin.yum_repository:
+        name: docker-ce-stable
+        file: docker-ce
+        description: Docker CE Stable - $basearch
+        baseurl: https://download.docker.com/linux/fedora/$releasever/$basearch/stable
+        enabled: true
+        gpgcheck: true
+        gpgkey: https://download.docker.com/linux/fedora/gpg
+
+    - name: Enable ProtonVPN repository
+      ansible.builtin.yum_repository:
+        name: protonvpn-fedora-stable
+        description: ProtonVPN Fedora Stable repository
+        baseurl: https://repo.protonvpn.com/fedora-$releasever-stable
+        enabled: true
+        gpgcheck: true
+        gpgkey: https://repo.protonvpn.com/fedora-$releasever-stable/public_key.asc
+        skip_if_unavailable: true
+
+    - name: Ensure python3-dnf is installed for COPR module
+      ansible.builtin.dnf:
+        name: python3-dnf
+        state: present
+
+    - name: Enable COPR repositories
+      community.general.copr:
+        name: "{{ item }}"
+        state: enabled
+      loop:
+        - imput/helium
+        - krnya/t3code
+        - scottames/ghostty
+
+    - name: Install DNF packages
+      ansible.builtin.dnf:
+        name:
+          - bat
+          - clang-tools-extra
+          - cmake
+          - composer
+          - direnv
+          - discord
+          - docker-buildx-plugin
+          - docker-ce
+          - docker-compose-plugin
+          - fd-find
+          - fzf
+          - gcc
+          - ghostscript
+          - ghostty
+          - git
+          - golang
+          - helium-bin
+          - htop
+          - ImageMagick
+          - java-latest-openjdk
+          - jetbrains-mono-fonts
+          - julia
+          - k9s
+          - kubernetes-client
+          - lazygit
+          - libtexprintf-tools
+          - luarocks
+          - neovim
+          - ninja-build
+          - nmap
+          - proton-vpn-gnome-desktop
+          - ripgrep
+          - steam
+          - t3code
+          - tmux
+          - tree-sitter-cli
+          - uv
+          - wget
+          - zsh
+        state: present
+
+    - name: Enable and start Docker service
+      ansible.builtin.systemd_service:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Configure user shell and docker group
+      ansible.builtin.user:
+        name: "{{ ansible_facts['user_id'] }}"
+        shell: /usr/bin/zsh
+        groups: docker
+        append: true
+
+    - name: Ensure Flathub remote is added
+      community.general.flatpak_remote:
+        name: flathub
+        state: present
+        flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
+
+    - name: Install Flatpak apps
+      community.general.flatpak:
+        name:
+          - md.obsidian.Obsidian
+          - org.prismlauncher.PrismLauncher
+          - org.signal.Signal
+        remote: flathub
+        state: present
+
+- name: Install Zed
+  ansible.builtin.shell:
+    cmd: |
+      set -o pipefail
+      curl --proto '=https' --tlsv1.2 -fsSL https://zed.dev/install.sh | sh
+    executable: /bin/bash
+    creates: "{{ ansible_facts['user_dir'] }}/.local/bin/zed"
+
+- name: Install dive via Go
+  ansible.builtin.command:
+    cmd: go install github.com/wagoodman/dive@latest
+    creates: "{{ ansible_facts['user_dir'] }}/go/bin/dive"
+  environment:
+    GOBIN: "{{ ansible_facts['user_dir'] }}/go/bin"

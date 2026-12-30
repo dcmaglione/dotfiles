@@ -18,7 +18,7 @@
     # --- cross-platform ---
     - name: Install nvm
       ansible.builtin.shell: |
-        curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+        curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
       environment:
         PROFILE: /dev/null
       args:
@@ -26,9 +26,15 @@
 
     - name: Install rustup
       ansible.builtin.shell: |
-        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+        curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path
       args:
         creates: "{{ home }}/.cargo/bin/rustup"
+
+    - name: Install Determinate Nix
+      ansible.builtin.shell: |
+        curl --proto '=https' --tlsv1.2 -fsSL https://install.determinate.systems/nix | sh -s -- install --determinate --no-confirm
+      args:
+        creates: /nix/var/nix/profiles/default/bin/nix
 
     - name: Install LazyVim
       ansible.builtin.shell: |

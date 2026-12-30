@@ -8,27 +8,40 @@
 - name: Install Homebrew packages
   community.general.homebrew:
     name:
+      - ast-grep
       - bat
       - clang-format
       - cmake
       - colima
+      - composer
       - direnv
       - dive
       - docker
       - fd
       - fzf
+      - ghostscript
       - go
       - htop
+      - imagemagick
       - incoai/tap/splash
+      - julia
       - k9s
       - kubectl
       - lazygit
+      - luarocks
+      - markdown-toc
+      - markdownlint-cli2
       - neovim
       - ninja
+      - nmap
       - node
+      - openjdk
+      - prettier
       - ripgrep
+      - tectonic
       - tmux
       - tree-sitter-cli
+      - utftex
       - uv
       - wget
     state: present

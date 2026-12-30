@@ -131,6 +131,7 @@
       community.general.flatpak:
         name:
           - md.obsidian.Obsidian
+          - me.proton.Mail
           - org.prismlauncher.PrismLauncher
           - org.signal.Signal
         remote: flathub

@@ -75,17 +75,23 @@
           - kubernetes-client
           - lazygit
           - libtexprintf-tools
+          - libvirt-daemon-config-network
+          - libvirt-daemon-kvm
           - luarocks
           - neovim
           - ninja-build
           - nmap
           - proton-vpn-gnome-desktop
+          - qemu-kvm
           - ripgrep
           - steam
           - t3code
           - tmux
           - tree-sitter-cli
           - uv
+          - virt-install
+          - virt-manager
+          - virt-viewer
           - wget
           - zsh
         state: present
@@ -96,11 +102,23 @@
         enabled: true
         state: started
 
-    - name: Configure user shell and docker group
+    - name: Enable and start libvirt sockets
+      ansible.builtin.systemd_service:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop:
+        - virtqemud.socket
+        - virtnetworkd.socket
+        - virtstoraged.socket
+
+    - name: Configure user shell and groups
       ansible.builtin.user:
         name: "{{ ansible_facts['user_id'] }}"
         shell: /usr/bin/zsh
-        groups: docker
+        groups:
+          - docker
+          - libvirt
         append: true
 
     - name: Ensure Flathub remote is added

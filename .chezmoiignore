@@ -1,1 +1,7 @@
 README.md
+{{ if ne .chezmoi.os "darwin" -}}
+.zsh/darwin.zsh
+{{ end -}}
+{{ if ne .chezmoi.os "linux" -}}
+.zsh/linux.zsh
+{{ end -}}

@@ -35,6 +35,10 @@ command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 export NVM_DIR="$HOME/.nvm"
 [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh" --no-use
 
+# os-specific
+[[ -f "$HOME/.zsh/darwin.zsh" ]] && source "$HOME/.zsh/darwin.zsh"
+[[ -f "$HOME/.zsh/linux.zsh" ]] && source "$HOME/.zsh/linux.zsh"
+
 # local / machine-specific
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 

@@ -31,6 +31,7 @@
         creates: "{{ home }}/.cargo/bin/rustup"
 
     - name: Install Determinate Nix
+      become: true
       ansible.builtin.shell: |
         curl --proto '=https' --tlsv1.2 -fsSL https://install.determinate.systems/nix | sh -s -- install --determinate --no-confirm
       args:

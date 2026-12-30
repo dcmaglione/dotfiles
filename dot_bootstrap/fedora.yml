@@ -2,14 +2,24 @@
 - name: System packages and configuration
   become: true
   block:
-    - name: Import RPM Fusion Nonfree GPG key
-      ansible.builtin.rpm_key:
-        key: https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-nonfree-fedora-2020
+    - name: Ensure distribution-gpg-keys is installed
+      ansible.builtin.dnf:
+        name: distribution-gpg-keys
         state: present
 
-    - name: Enable RPM Fusion Nonfree repository
+    - name: Import RPM Fusion GPG keys
+      ansible.builtin.rpm_key:
+        key: "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-{{ item }}-fedora-{{ ansible_facts['distribution_major_version'] }}"
+        state: present
+      loop:
+        - free
+        - nonfree
+
+    - name: Enable RPM Fusion repositories
       ansible.builtin.dnf:
-        name: "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+        name:
+          - "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+          - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
         state: present
 
     - name: Enable Docker CE repository
@@ -42,9 +52,11 @@
         name: "{{ item }}"
         state: enabled
       loop:
+        - ilyaz/LACT
         - imput/helium
         - krnya/t3code
         - scottames/ghostty
+        - wehagy/protonplus
 
     - name: Install DNF packages
       ansible.builtin.dnf:
@@ -58,6 +70,7 @@
           - docker-buildx-plugin
           - docker-ce
           - docker-compose-plugin
+          - easyeffects
           - fd-find
           - fzf
           - gcc
@@ -65,6 +78,8 @@
           - ghostty
           - git
           - golang
+          - gstreamer1-plugins-bad-freeworld
+          - gstreamer1-plugins-ugly
           - helium-bin
           - htop
           - ImageMagick
@@ -73,7 +88,10 @@
           - julia
           - k9s
           - kubernetes-client
+          - lact
           - lazygit
+          - libavcodec-freeworld
+          - libheif-freeworld
           - libtexprintf-tools
           - libvirt-daemon-config-network
           - libvirt-daemon-kvm
@@ -83,7 +101,9 @@
           - nmap
           - nodejs
           - npm
+          - pipewire-codec-aptx
           - proton-vpn-gnome-desktop
+          - protonplus
           - qemu-kvm
           - ripgrep
           - steam
@@ -94,13 +114,21 @@
           - virt-install
           - virt-manager
           - virt-viewer
+          - vlc-plugins-freeworld
           - wget
+          - wireshark
           - zsh
         state: present
 
     - name: Enable and start Docker service
       ansible.builtin.systemd_service:
         name: docker
+        enabled: true
+        state: started
+
+    - name: Enable and start LACT service
+      ansible.builtin.systemd_service:
+        name: lactd
         enabled: true
         state: started
 
@@ -121,6 +149,7 @@
         groups:
           - docker
           - libvirt
+          - wireshark
         append: true
 
     - name: Ensure Flathub remote is added

@@ -1,4 +1,5 @@
 README.md
+.bootstrap
 {{ if ne .chezmoi.os "darwin" -}}
 .zsh/darwin.zsh
 {{ end -}}

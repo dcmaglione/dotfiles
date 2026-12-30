@@ -48,3 +48,11 @@
           rm -rf "{{ ansible_facts['user_dir'] }}/.config/nvim/.git"
         executable: /bin/bash
         creates: "{{ ansible_facts['user_dir'] }}/.config/nvim/init.lua"
+
+    - name: Install Pi
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://pi.dev/install.sh | sh
+        executable: /bin/bash
+        creates: "{{ ansible_facts['user_dir'] }}/.local/bin/pi"

@@ -81,6 +81,8 @@
           - neovim
           - ninja-build
           - nmap
+          - nodejs
+          - npm
           - proton-vpn-gnome-desktop
           - qemu-kvm
           - ripgrep

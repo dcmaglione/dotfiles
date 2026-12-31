@@ -31,9 +31,15 @@ source "$HOME/.zsh/prompt.zsh"
 command -v fzf >/dev/null && source <(fzf --zsh)
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
-# nvm
+# nvm (lazy-loaded)
 export NVM_DIR="$HOME/.nvm"
-[[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh" --no-use
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  nvm() {
+    unfunction nvm
+    source "$NVM_DIR/nvm.sh" --no-use
+    nvm "$@"
+  }
+fi
 
 # os-specific
 [[ -f "$HOME/.zsh/darwin.zsh" ]] && source "$HOME/.zsh/darwin.zsh"

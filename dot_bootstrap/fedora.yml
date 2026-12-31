@@ -94,6 +94,8 @@
           - neovim
           - ninja-build
           - nmap
+          - nodejs
+          - npm
           - pipewire-codec-aptx
           - proton-vpn-gnome-desktop
           - protonplus

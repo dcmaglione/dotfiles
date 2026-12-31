@@ -52,6 +52,7 @@
         name: "{{ item }}"
         state: enabled
       loop:
+        - abn/lemonade
         - ilyaz/LACT
         - imput/helium
         - krnya/t3code
@@ -86,6 +87,7 @@
           - kubernetes-client
           - lact
           - lazygit
+          - lemonade-server
           - libavcodec-freeworld
           - libheif-freeworld
           - libvirt-daemon-config-network
@@ -127,6 +129,12 @@
         enabled: true
         state: started
 
+    - name: Enable and start Lemonade service
+      ansible.builtin.systemd_service:
+        name: lemond
+        enabled: true
+        state: started
+
     - name: Enable and start libvirt sockets
       ansible.builtin.systemd_service:
         name: "{{ item }}"
@@ -144,6 +152,8 @@
         groups:
           - docker
           - libvirt
+          - render
+          - video
           - wireshark
         append: true
 

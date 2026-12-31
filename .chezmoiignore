@@ -4,5 +4,7 @@ README.md
 .zsh/darwin.zsh
 {{ end -}}
 {{ if ne .chezmoi.os "linux" -}}
-.zsh/linux.zsh
+.zsh/fedora.zsh
+{{ else if ne .chezmoi.osRelease.id "fedora" -}}
+.zsh/fedora.zsh
 {{ end -}}

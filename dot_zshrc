@@ -43,7 +43,7 @@ fi
 
 # os-specific
 [[ -f "$HOME/.zsh/darwin.zsh" ]] && source "$HOME/.zsh/darwin.zsh"
-[[ -f "$HOME/.zsh/linux.zsh" ]] && source "$HOME/.zsh/linux.zsh"
+[[ -f "$HOME/.zsh/fedora.zsh" ]] && source "$HOME/.zsh/fedora.zsh"
 
 # plugins
 source "$HOME/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"

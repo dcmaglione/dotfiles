@@ -45,9 +45,6 @@ fi
 [[ -f "$HOME/.zsh/darwin.zsh" ]] && source "$HOME/.zsh/darwin.zsh"
 [[ -f "$HOME/.zsh/linux.zsh" ]] && source "$HOME/.zsh/linux.zsh"
 
-# local / machine-specific
-[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
-
 # plugins
 source "$HOME/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
 source "$HOME/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
